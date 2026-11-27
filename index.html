@@ -17,6 +17,7 @@
     <a href="#inicio">Início</a>
     <a href="#produtos">Cristais</a>
     <a href="#sobre">Sobre nós</a>
+    <a href="#feedback">Avaliações</a>
   </nav>
 <div class="header-actions">
   <a href="login.html" class="login.button">
@@ -65,6 +66,23 @@
     A Moon Mary nasceu da conexão entre a lua, o mar e a beleza da natureza. Inspirada pelo encanto dos elementos naturais, nossa marca reúne cristais, pedras naturais e peças especiais para quem encontra significado nos pequenos detalhes.
 </h3>
 <p class="subtitle">MOON MARY · EST. 2026</p>
+</section>
+
+<section class="feedback-section" id="feedback">
+  <p class="subtitle">SUA EXPERIÊNCIA</p>
+  <h2>Como foi o nosso atendimento?</h2>
+  <form id="feedback-form">
+    <div class="rating" role="radiogroup" aria-label="Avaliação de 1 a 5 estrelas">
+      <button type="button" class="star" data-rating="1" role="radio" aria-label="1 estrela" aria-checked="false">★</button>
+      <button type="button" class="star" data-rating="2" role="radio" aria-label="2 estrelas" aria-checked="false">★</button>
+      <button type="button" class="star" data-rating="3" role="radio" aria-label="3 estrelas" aria-checked="false">★</button>
+      <button type="button" class="star" data-rating="4" role="radio" aria-label="4 estrelas" aria-checked="false">★</button>
+      <button type="button" class="star" data-rating="5" role="radio" aria-label="5 estrelas" aria-checked="false">★</button>
+    </div>
+    <textarea id="feedback-message" rows="4" maxlength="500" placeholder="Conte-nos como foi seu atendimento..." aria-label="Comentário sobre o atendimento"></textarea>
+    <button type="submit" class="main-button">Enviar avaliação</button>
+  </form>
+  <div class="feedback-list" id="feedback-list"></div>
 </section>
 
 <footer>
