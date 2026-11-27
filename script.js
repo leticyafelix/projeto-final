@@ -254,3 +254,88 @@ function checkout() {
 
 renderProducts();
 updateCart();
+
+const feedbackForm = document.getElementById("feedback-form");
+const feedbackStars = Array.from(document.querySelectorAll(".star"));
+const feedbackMessage = document.getElementById("feedback-message");
+const feedbackList = document.getElementById("feedback-list");
+let selectedRating = 0;
+
+function paintStars(rating) {
+  feedbackStars.forEach(star => {
+    const isActive = Number(star.dataset.rating) <= rating;
+    star.classList.toggle("active", isActive);
+    star.setAttribute("aria-checked", String(Number(star.dataset.rating) === rating));
+  });
+}
+
+feedbackStars.forEach(star => {
+  star.addEventListener("mouseenter", () => paintStars(Number(star.dataset.rating)));
+  star.addEventListener("mouseleave", () => paintStars(selectedRating));
+  star.addEventListener("click", () => {
+    selectedRating = Number(star.dataset.rating);
+    paintStars(selectedRating);
+  });
+  star.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      star.click();
+    }
+  });
+});
+
+function getFeedbacks() {
+  try {
+    return JSON.parse(localStorage.getItem("moonMaryFeedbacks")) || [];
+  } catch {
+    return [];
+  }
+}
+
+function escapeFeedback(value) {
+  const element = document.createElement("div");
+  element.textContent = value;
+  return element.innerHTML;
+}
+
+function renderFeedbacks() {
+  const feedbacks = getFeedbacks();
+  feedbackList.innerHTML = feedbacks.length
+    ? feedbacks.map(feedback => `
+      <article class="feedback-item">
+        <div class="stars" aria-label="${feedback.rating} de 5 estrelas">
+          ${"★".repeat(feedback.rating)}${"☆".repeat(5 - feedback.rating)}
+        </div>
+        <p>${escapeFeedback(feedback.message)}</p>
+      </article>
+    `).join("")
+    : "<p>Seja a primeira pessoa a avaliar o atendimento.</p>";
+}
+
+feedbackForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (selectedRating === 0) {
+    alert("Selecione uma avaliação de 1 a 5 estrelas.");
+    return;
+  }
+
+  const message = feedbackMessage.value.trim();
+  if (!message) {
+    alert("Escreva um comentário sobre o atendimento.");
+    feedbackMessage.focus();
+    return;
+  }
+
+  const feedbacks = getFeedbacks();
+  feedbacks.unshift({ rating: selectedRating, message });
+  localStorage.setItem("moonMaryFeedbacks", JSON.stringify(feedbacks));
+
+  feedbackForm.reset();
+  selectedRating = 0;
+  paintStars(0);
+  renderFeedbacks();
+  alert("Muito obrigada pela sua avaliação!");
+});
+
+renderFeedbacks();
